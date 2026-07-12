@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #17172b;
+
+  /* Brand */
+  --color-purple: #6068b8;
+  --color-purple-light: #8b91d4;
+  --color-purple-dark: #454c8f;
+  --color-indigo: #7c6fe0;
+
+  /* Neutrals */
+  --color-navy: #14162e;
+  --color-soft-white: #faf9fd;
+  --color-lavender: #eceafa;
+  --color-warm-gray: #9a96a8;
+  --color-slate: #5d6170;
+  --color-charcoal: #1a1a22;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-montserrat);
+
+  --color-brand-purple: var(--color-purple);
+  --color-brand-purple-light: var(--color-purple-light);
+  --color-brand-purple-dark: var(--color-purple-dark);
+  --color-brand-indigo: var(--color-indigo);
+  --color-brand-navy: var(--color-navy);
+  --color-brand-soft-white: var(--color-soft-white);
+  --color-brand-lavender: var(--color-lavender);
+  --color-brand-warm-gray: var(--color-warm-gray);
+  --color-brand-slate: var(--color-slate);
+  --color-brand-charcoal: var(--color-charcoal);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes float-slower {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-float-slower {
+  animation: float-slower 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
