@@ -20,6 +20,7 @@ export default function ContactForm() {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | submitting | success
+  const [submitError, setSubmitError] = useState("");
   const successRef = useRef(null);
 
   function update(field, value) {
@@ -37,24 +38,38 @@ export default function ContactForm() {
     return Object.keys(next).length === 0;
   }
 
-  // NOTE: no backend is wired up yet. Wire this to a real API route / email
-  // service (e.g. Resend, SendGrid) or a form endpoint (e.g. Formspree)
-  // before launch — this currently only simulates a submission.
   async function handleSubmit(e) {
     e.preventDefault();
     if (!validate()) return;
 
     setStatus("submitting");
-    await new Promise((resolve) => setTimeout(resolve, 1100));
-    setStatus("success");
-    setValues(EMPTY);
+    setSubmitError("");
 
-    if (successRef.current) {
-      gsap.fromTo(
-        successRef.current,
-        { scale: 0.85, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }
-      );
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.error || "Something went wrong. Please try again.");
+      }
+
+      setStatus("success");
+      setValues(EMPTY);
+
+      if (successRef.current) {
+        gsap.fromTo(
+          successRef.current,
+          { scale: 0.85, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }
+        );
+      }
+    } catch (err) {
+      setStatus("idle");
+      setSubmitError(err.message);
     }
   }
 
@@ -158,6 +173,12 @@ export default function ContactForm() {
           />
         </Field>
       </div>
+
+      {submitError && (
+        <p className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+          {submitError}
+        </p>
+      )}
 
       <button
         type="submit"
