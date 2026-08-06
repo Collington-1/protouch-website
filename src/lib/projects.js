@@ -249,6 +249,46 @@ export const PROJECTS = [
     ],
     stack: ["React", "Node.js"],
   },
+  {
+    slug: "perfectcareersng",
+    title: "PerfectCareersNG",
+    category: "Recruitment",
+    industry: "Jobs & Career Services",
+    tagline: "A modern platform connecting Nigerians to jobs, scholarships, and grants.",
+    liveUrl: "https://perfectcareersng.netlify.app/",
+    image: "/projects/perfectcareersng.png",
+    gallery: ["/projects/perfectcareersng.png"],
+    goal: "Give jobseekers a fast, trustworthy hub to find verified jobs, scholarships, and grants.",
+    challenge:
+      "Present a high volume of listings and career advice content without feeling cluttered or untrustworthy.",
+    solution:
+      "A clean, credibility-focused platform pairing curated opportunity listings with practical career content.",
+    results: [
+      { stat: "Curated", label: "jobs, scholarships & grants" },
+      { stat: "Clearer", label: "career advice pathways" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "npgc-church",
+    title: "NPGC Church",
+    category: "Nonprofit",
+    industry: "Religious & Community Organization",
+    tagline: "A warm, modern digital home for a growing Port Harcourt church.",
+    liveUrl: "https://thenpgc.org/",
+    image: "/projects/npgc-church.png",
+    gallery: ["/projects/npgc-church.png"],
+    goal: "Give the congregation and newcomers an inviting online home to explore sermons, programs, and events.",
+    challenge:
+      "Present a large volume of media — sermons, testimonials, gallery — without feeling cluttered or impersonal.",
+    solution:
+      "A warm, editorial layout blending video content, testimonials, and clear service information.",
+    results: [
+      { stat: "Richer", label: "sermon & event discovery" },
+      { stat: "Warmer", label: "first impression for newcomers" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
 ];
 
 export const PROJECT_CATEGORIES = [
