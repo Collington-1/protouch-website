@@ -4,10 +4,14 @@
 //
 // liveUrl: "" means the live link hasn't been provided yet — the "Visit
 // Site" button still renders but is disabled. Fill in the URL once known.
+//
+// type: "website" | "app" — used to split the Projects page into the
+// /projects/websites and /projects/apps sub-pages.
 
 export const PROJECTS = [
   {
     slug: "caritas-nigeria",
+    type: "website",
     title: "Caritas Nigeria",
     category: "Nonprofit",
     industry: "Nonprofit & Public Sector",
@@ -28,6 +32,7 @@ export const PROJECTS = [
   },
   {
     slug: "arise-capital",
+    type: "website",
     title: "Arise Capital",
     category: "Real Estate",
     industry: "Real Estate & Construction",
@@ -51,6 +56,7 @@ export const PROJECTS = [
   },
   {
     slug: "jglobal-properties",
+    type: "website",
     title: "Jglobal Properties",
     category: "Real Estate",
     industry: "Real Estate",
@@ -71,6 +77,7 @@ export const PROJECTS = [
   },
   {
     slug: "rapid-kitchen",
+    type: "website",
     title: "Rapid Kitchen",
     category: "eCommerce",
     industry: "Retail & eCommerce",
@@ -91,6 +98,7 @@ export const PROJECTS = [
   },
   {
     slug: "imasco-travels",
+    type: "website",
     title: "Imasco Travels",
     category: "Travel",
     industry: "Travel & Logistics",
@@ -111,6 +119,7 @@ export const PROJECTS = [
   },
   {
     slug: "m-pizzas",
+    type: "website",
     title: "M Pizzas",
     category: "Food & Beverage",
     industry: "Food & Beverage",
@@ -131,6 +140,7 @@ export const PROJECTS = [
   },
   {
     slug: "powersurface-decor",
+    type: "website",
     title: "Powersurface Decor",
     category: "Retail",
     industry: "Retail & Home",
@@ -151,6 +161,7 @@ export const PROJECTS = [
   },
   {
     slug: "remo-free-zone",
+    type: "website",
     title: "Remo Industrial Free Zone",
     category: "Government",
     industry: "Government & Public Sector",
@@ -171,6 +182,7 @@ export const PROJECTS = [
   },
   {
     slug: "airi",
+    type: "website",
     title: "AIRI",
     category: "Corporate",
     industry: "Corporate & Institutional",
@@ -191,6 +203,7 @@ export const PROJECTS = [
   },
   {
     slug: "ed-and-dre",
+    type: "website",
     title: "Ed & Dre",
     category: "Corporate",
     industry: "Professional Services",
@@ -211,6 +224,7 @@ export const PROJECTS = [
   },
   {
     slug: "decolossus-hotels",
+    type: "website",
     title: "Decolossus Hotels",
     category: "Hospitality",
     industry: "Hospitality",
@@ -231,6 +245,7 @@ export const PROJECTS = [
   },
   {
     slug: "yebbit",
+    type: "website",
     title: "Yebbit",
     category: "Technology",
     industry: "Technology & SaaS",
@@ -251,6 +266,7 @@ export const PROJECTS = [
   },
   {
     slug: "perfectcareersng",
+    type: "website",
     title: "PerfectCareersNG",
     category: "Recruitment",
     industry: "Jobs & Career Services",
@@ -271,6 +287,7 @@ export const PROJECTS = [
   },
   {
     slug: "npgc-church",
+    type: "website",
     title: "NPGC Church",
     category: "Nonprofit",
     industry: "Religious & Community Organization",
@@ -289,9 +306,36 @@ export const PROJECTS = [
     ],
     stack: ["Next.js", "Tailwind"],
   },
+  {
+    slug: "flowleadsapp",
+    type: "app",
+    title: "FlowLeads",
+    category: "SaaS",
+    industry: "WhatsApp Lead Management",
+    tagline: "Follow up on every lead over WhatsApp — without risking the number you built trust on.",
+    liveUrl: "https://flowleadsapp.netlify.app/",
+    image: "/projects/flowleadsapp.png",
+    gallery: ["/projects/flowleadsapp.png"],
+    goal: "Let sales and support teams follow up on WhatsApp and email leads from one inbox, safely.",
+    challenge:
+      "WhatsApp numbers get banned when new lines send too many messages too fast — teams needed reach without risking the number.",
+    solution:
+      "A warm-up ladder that ramps new numbers gradually, a unified inbox for WhatsApp and email, and campaigns that pause themselves at the daily cap.",
+    results: [
+      { stat: "Safer", label: "WhatsApp number warm-up" },
+      { stat: "Unified", label: "inbox for every conversation" },
+    ],
+    stack: ["React", "Node.js", "WhatsApp API"],
+  },
 ];
 
-export const PROJECT_CATEGORIES = [
-  "All",
-  ...Array.from(new Set(PROJECTS.map((p) => p.category))),
-];
+export function getProjectsByType(type) {
+  return PROJECTS.filter((p) => p.type === type);
+}
+
+export function getCategories(projects) {
+  return ["All", ...Array.from(new Set(projects.map((p) => p.category)))];
+}
+
+// Kept for any existing callers that still want the full, unfiltered list.
+export const PROJECT_CATEGORIES = getCategories(PROJECTS);

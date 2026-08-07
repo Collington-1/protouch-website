@@ -2,19 +2,21 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Target, AlertTriangle, Lightbulb } from "lucide-react";
+import { ArrowUpRight, Target, AlertTriangle, Lightbulb, ImageOff } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { PROJECTS, PROJECT_CATEGORIES } from "@/lib/projects";
+import { getProjectsByType, getCategories } from "@/lib/projects";
 
-export default function ProjectsGrid() {
+export default function ProjectsGrid({ type }) {
+  const projects = useMemo(() => getProjectsByType(type), [type]);
+  const categories = useMemo(() => getCategories(projects), [projects]);
   const [active, setActive] = useState("All");
 
   const filtered = useMemo(
     () =>
       active === "All"
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.category === active),
-    [active]
+        ? projects
+        : projects.filter((p) => p.category === active),
+    [projects, active]
   );
 
   return (
@@ -25,7 +27,7 @@ export default function ProjectsGrid() {
           y={12}
           className="flex flex-wrap justify-center gap-2.5"
         >
-          {PROJECT_CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               type="button"
@@ -62,14 +64,25 @@ function ProjectCard({ project }) {
       <div className="grid gap-0 lg:grid-cols-5">
         <div className="group relative lg:col-span-3">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-lavender">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-              sizes="(min-width: 1024px) 60vw, 100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            {project.image ? (
+              <>
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              </>
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-brand-lavender to-white text-brand-purple/40">
+                <ImageOff className="h-8 w-8" />
+                <span className="text-xs font-medium text-brand-slate">
+                  Screenshot coming soon
+                </span>
+              </div>
+            )}
           </div>
           {project.gallery.length > 1 && (
             <div className="flex gap-2 overflow-x-auto p-3">

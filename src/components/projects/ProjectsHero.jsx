@@ -3,7 +3,12 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 
-export default function ProjectsHero() {
+export default function ProjectsHero({
+  eyebrow = "Our Work",
+  titleLead = "Projects built to",
+  titleAccent = "perform.",
+  subtitle = "Real engagements across nonprofit, real estate, retail, travel, government, and technology sectors — filter by category to explore.",
+}) {
   const badgeRef = useRef(null);
   const headingRef = useRef(null);
   const subRef = useRef(null);
@@ -42,20 +47,19 @@ export default function ProjectsHero() {
           className="inline-flex items-center gap-2 rounded-full border border-brand-purple/20 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-purple-dark backdrop-blur-sm"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-brand-purple" />
-          Our Work
+          {eyebrow}
         </div>
         <h1
           ref={headingRef}
           className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-brand-navy sm:text-5xl"
         >
-          Projects built to{" "}
+          {titleLead}{" "}
           <span className="bg-gradient-to-r from-brand-purple to-brand-indigo bg-clip-text text-transparent">
-            perform.
+            {titleAccent}
           </span>
         </h1>
         <p ref={subRef} className="mx-auto mt-6 max-w-2xl text-base text-brand-slate md:text-lg">
-          Real engagements across nonprofit, real estate, retail, travel,
-          government, and technology sectors — filter by category to explore.
+          {subtitle}
         </p>
       </div>
     </section>

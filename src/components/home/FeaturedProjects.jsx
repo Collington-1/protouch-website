@@ -38,7 +38,7 @@ export default function FeaturedProjects() {
               }`}
             >
               <Link
-                href={`/projects#${project.slug}`}
+                href={`/projects/websites#${project.slug}`}
                 className="group relative block overflow-hidden rounded-2xl border border-brand-navy/8 shadow-xl shadow-brand-navy/5"
               >
                 <div className="relative aspect-[16/11] w-full overflow-hidden bg-brand-lavender">
@@ -79,7 +79,7 @@ export default function FeaturedProjects() {
                   ))}
                 </div>
                 <Link
-                  href={`/projects#${project.slug}`}
+                  href={`/projects/websites#${project.slug}`}
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy transition-colors hover:text-brand-purple"
                 >
                   View Case Study
