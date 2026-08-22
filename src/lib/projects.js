@@ -7,8 +7,283 @@
 //
 // type: "website" | "app" — used to split the Projects page into the
 // /projects/websites and /projects/apps sub-pages.
+//
+// Array order = display order on /projects/websites and /projects/apps.
 
 export const PROJECTS = [
+  {
+    slug: "gve-group",
+    type: "website",
+    title: "GVE Group",
+    category: "Energy",
+    industry: "Renewable Energy",
+    tagline: "A modern digital presence for Nigeria's leading solar energy company.",
+    liveUrl: "https://gve-group.com/",
+    image: "/projects/gve-group.png",
+    gallery: ["/projects/gve-group.png"],
+    goal: "Position the brand as Nigeria's trusted leader in solar and renewable energy solutions.",
+    challenge:
+      "Explain technical energy solutions clearly to both households and enterprise clients on one site.",
+    solution:
+      "A confident, credibility-led layout with clear solution categories and strong calls-to-action.",
+    results: [
+      { stat: "Clearer", label: "solution categories" },
+      { stat: "Stronger", label: "brand credibility" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "socialander",
+    type: "website",
+    title: "Socialander",
+    category: "Marketing",
+    industry: "Digital Marketing Agency",
+    tagline: "A bold site for a Lagos-based digital marketing agency.",
+    liveUrl: "https://socialander.com/",
+    image: "/projects/socialander.png",
+    gallery: ["/projects/socialander.png"],
+    goal: "Give a digital marketing agency a portfolio site that proves its own creative credibility.",
+    challenge:
+      "Stand out in a crowded agency market where every competitor claims to be creative.",
+    solution:
+      "A vibrant, portfolio-forward design with strong visual identity and confident brand voice.",
+    results: [
+      { stat: "Bolder", label: "brand presentation" },
+      { stat: "Stronger", label: "portfolio showcase" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "crusadersterling-pensions",
+    type: "website",
+    title: "CrusaderSterling Pensions",
+    category: "Finance",
+    industry: "Pension & Financial Services",
+    tagline: "A trustworthy digital home for a licensed Nigerian pension company.",
+    liveUrl: "https://crusaderpensions.com/",
+    image: "/projects/crusadersterling-pensions.png",
+    gallery: ["/projects/crusadersterling-pensions.png"],
+    goal: "Give a regulated financial institution a site that reflects trust, stability, and compliance.",
+    challenge:
+      "Present complex pension products and regulatory information in an approachable, reassuring way.",
+    solution:
+      "A structured, authoritative layout with clear product breakdowns and easy access to support.",
+    results: [
+      { stat: "Clearer", label: "product explanations" },
+      { stat: "Stronger", label: "institutional trust" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "tedxpau",
+    type: "website",
+    title: "TEDxPAU",
+    category: "Events",
+    industry: "Conference & Events",
+    tagline: "An energetic event site for an independently organized TEDx conference.",
+    liveUrl: "https://tedxpau.com/",
+    image: "/projects/tedxpau.png",
+    gallery: ["/projects/tedxpau.png"],
+    goal: "Build excitement for the event and give attendees a clear path to tickets and speaker info.",
+    challenge:
+      "Capture the energy of a TEDx event online while keeping ticketing and schedule details easy to find.",
+    solution:
+      "A bold, editorial layout with strong typography, speaker highlights, and a clear ticketing CTA.",
+    results: [
+      { stat: "Higher", label: "event visibility" },
+      { stat: "Simplified", label: "ticketing path" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "gladmann-hotel",
+    type: "website",
+    title: "Gladmann Hotel",
+    category: "Hospitality",
+    industry: "Hospitality",
+    tagline: "A refined booking-ready presence for a boutique hotel brand.",
+    liveUrl: "https://gladmannhotel.com/",
+    image: "/projects/gladmann-hotel.png",
+    gallery: ["/projects/gladmann-hotel.png"],
+    goal: "Give guests a fast, elegant way to explore rooms and amenities and book directly.",
+    challenge:
+      "Present a premium hospitality experience online without a heavy, slow-loading site.",
+    solution:
+      "A visually rich, fast-loading layout with clear room showcases and a direct booking path.",
+    results: [
+      { stat: "Streamlined", label: "direct booking flow" },
+      { stat: "Elevated", label: "brand presentation" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "runx",
+    type: "website",
+    title: "RunX",
+    category: "Technology",
+    industry: "Fitness Technology",
+    tagline: "A modern product site for a fitness-tech brand.",
+    liveUrl: "https://runx-app.com/",
+    image: "/projects/runx.png",
+    gallery: ["/projects/runx.png"],
+    goal: "Give a fitness-tech product a site that matches its product quality and drives signups.",
+    challenge:
+      "Explain a technical, habit-forming product simply, for a broad, non-technical audience.",
+    solution:
+      "A clean, benefit-led layout with clear product explainers and a strong call-to-action.",
+    results: [
+      { stat: "Clearer", label: "product messaging" },
+      { stat: "Improved", label: "signup conversion path" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "remediks",
+    type: "website",
+    title: "Remediks",
+    category: "Retail",
+    industry: "Pharmacy & Beauty Retail",
+    tagline: "A clean storefront for a pharmacy and beauty retail brand.",
+    liveUrl: "https://remediks.com/",
+    image: "/projects/remediks.png",
+    gallery: ["/projects/remediks.png"],
+    goal: "Give customers a trustworthy, easy way to browse pharmacy and beauty products online.",
+    challenge:
+      "Balance a clinical, trustworthy feel with an inviting, retail-friendly shopping experience.",
+    solution:
+      "A clean, well-organized storefront layout with clear categories and trust-building details.",
+    results: [
+      { stat: "Clearer", label: "product categories" },
+      { stat: "Elevated", label: "brand trust" },
+    ],
+    stack: ["Shopify", "Tailwind"],
+  },
+  {
+    slug: "checkers",
+    type: "website",
+    title: "Checkers",
+    category: "Food & Beverage",
+    industry: "Food & Beverage",
+    tagline: "A playful digital home for Africa's leading custard brand.",
+    liveUrl: "https://checkers.ng/",
+    image: "/projects/checkers.png",
+    gallery: ["/projects/checkers.png"],
+    goal: "Give a beloved household food brand a digital presence as warm and iconic as the product itself.",
+    challenge:
+      "Translate decades of brand nostalgia into a modern, appetite-driven online experience.",
+    solution:
+      "A warm, playful layout with strong brand color and product-forward storytelling.",
+    results: [
+      { stat: "Warmer", label: "brand storytelling" },
+      { stat: "Higher", label: "product engagement" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "hausworks",
+    type: "website",
+    title: "Hausworks Limited",
+    category: "Real Estate",
+    industry: "Real Estate",
+    tagline: "A luxury real estate presence built for high-value listings.",
+    liveUrl: "https://hausworksltd.com/",
+    image: "/projects/hausworks.png",
+    gallery: ["/projects/hausworks.png"],
+    goal: "Position the brand as a gateway to luxury living with a premium, image-led site.",
+    challenge:
+      "Present high-value properties in a way that feels exclusive without feeling inaccessible.",
+    solution:
+      "A polished, image-forward layout with structured listings and a confident brand voice.",
+    results: [
+      { stat: "Premium", label: "brand presentation" },
+      { stat: "Clearer", label: "listings showcase" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "dandptravels",
+    type: "website",
+    title: "D&P Travels",
+    category: "Travel",
+    industry: "Travel & Logistics",
+    tagline: "A booking-ready platform for flights, hotels, and tour packages.",
+    liveUrl: "https://dandptravels.com/",
+    image: "/projects/dandptravels.png",
+    gallery: ["/projects/dandptravels.png"],
+    goal: "Give travelers a fast, trustworthy way to explore and book flights, hotels, and tours.",
+    challenge:
+      "Balance rich destination and package content with a frictionless booking and inquiry process.",
+    solution:
+      "A vibrant, structured layout pairing package storytelling with clear booking CTAs.",
+    results: [
+      { stat: "Streamlined", label: "booking inquiries" },
+      { stat: "Richer", label: "package storytelling" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "opeadllc",
+    type: "website",
+    title: "Opead LLC",
+    category: "Corporate",
+    industry: "Corporate & Institutional",
+    tagline: "A polished corporate presence built for credibility and clarity.",
+    liveUrl: "https://opeadllc.com/",
+    image: "/projects/opeadllc.png",
+    gallery: ["/projects/opeadllc.png"],
+    goal: "Give the organization a professional online presence that builds credibility with partners.",
+    challenge:
+      "Present the company's offerings clearly to a professional audience with limited prior brand awareness.",
+    solution:
+      "A confident, editorial-style layout that foregrounds expertise and clear service offerings.",
+    results: [
+      { stat: "Stronger", label: "brand credibility" },
+      { stat: "Clearer", label: "service presentation" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
+  {
+    slug: "m-pizzas",
+    type: "website",
+    title: "M Pizzas",
+    category: "Food & Beverage",
+    industry: "Food & Beverage",
+    tagline: "A wood-fired pizza brand's digital storefront in Tamale, Ghana.",
+    liveUrl: "https://gh-pizza.netlify.app/",
+    image: "/projects/m-pizzas.png",
+    gallery: ["/projects/m-pizzas.png"],
+    goal: "Create an appetizing, order-ready presence for a local premium pizza brand.",
+    challenge:
+      "Translate an in-person dining experience into a digital-first ordering journey.",
+    solution:
+      "A warm, appetite-driven design with a simple menu and ordering/contact flow.",
+    results: [
+      { stat: "Higher", label: "menu engagement" },
+      { stat: "Simplified", label: "ordering journey" },
+    ],
+    stack: ["WordPress", "WooCommerce"],
+  },
+  {
+    slug: "decolossus-hotels",
+    type: "website",
+    title: "Decolossus Hotels",
+    category: "Hospitality",
+    industry: "Hospitality",
+    tagline: "A refined booking-ready presence for a boutique hotel brand.",
+    liveUrl: "https://decolossushotels.com/",
+    image: "/projects/Decolossus-Hotels.png",
+    gallery: ["/projects/Decolossus-Hotels.png"],
+    goal: "Give guests a fast, elegant way to explore rooms and amenities and book directly.",
+    challenge:
+      "Present a premium hospitality experience online without a heavy, slow-loading site.",
+    solution:
+      "A visually rich, fast-loading layout with clear room showcases and a direct booking path.",
+    results: [
+      { stat: "Streamlined", label: "direct booking flow" },
+      { stat: "Elevated", label: "brand presentation" },
+    ],
+    stack: ["Next.js", "Tailwind"],
+  },
   {
     slug: "caritas-nigeria",
     type: "website",
@@ -118,27 +393,6 @@ export const PROJECTS = [
     stack: ["Next.js", "Node.js", "Tailwind"],
   },
   {
-    slug: "m-pizzas",
-    type: "website",
-    title: "M Pizzas",
-    category: "Food & Beverage",
-    industry: "Food & Beverage",
-    tagline: "A wood-fired pizza brand's digital storefront in Tamale, Ghana.",
-    liveUrl: "https://gh-pizza.netlify.app/",
-    image: "/projects/m-pizzas.png",
-    gallery: ["/projects/m-pizzas.png"],
-    goal: "Create an appetizing, order-ready presence for a local premium pizza brand.",
-    challenge:
-      "Translate an in-person dining experience into a digital-first ordering journey.",
-    solution:
-      "A warm, appetite-driven design with a simple menu and ordering/contact flow.",
-    results: [
-      { stat: "Higher", label: "menu engagement" },
-      { stat: "Simplified", label: "ordering journey" },
-    ],
-    stack: ["WordPress", "WooCommerce"],
-  },
-  {
     slug: "powersurface-decor",
     type: "website",
     title: "Powersurface Decor",
@@ -219,27 +473,6 @@ export const PROJECTS = [
     results: [
       { stat: "Stronger", label: "brand differentiation" },
       { stat: "Increased", label: "inbound inquiries" },
-    ],
-    stack: ["Next.js", "Tailwind"],
-  },
-  {
-    slug: "decolossus-hotels",
-    type: "website",
-    title: "Decolossus Hotels",
-    category: "Hospitality",
-    industry: "Hospitality",
-    tagline: "A refined booking-ready presence for a boutique hotel brand.",
-    liveUrl: "https://decolossushotels.com/",
-    image: "/projects/Decolossus-Hotels.png",
-    gallery: ["/projects/Decolossus-Hotels.png"],
-    goal: "Give guests a fast, elegant way to explore rooms and amenities and book directly.",
-    challenge:
-      "Present a premium hospitality experience online without a heavy, slow-loading site.",
-    solution:
-      "A visually rich, fast-loading layout with clear room showcases and a direct booking path.",
-    results: [
-      { stat: "Streamlined", label: "direct booking flow" },
-      { stat: "Elevated", label: "brand presentation" },
     ],
     stack: ["Next.js", "Tailwind"],
   },

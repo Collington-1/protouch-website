@@ -6,7 +6,14 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { PROJECTS } from "@/lib/projects";
 
-const FEATURED_SLUGS = ["caritas-nigeria", "arise-capital", "rapid-kitchen", "imasco-travels"];
+const FEATURED_SLUGS = [
+  "gve-group",
+  "socialander",
+  "crusadersterling-pensions",
+  "gladmann-hotel",
+  "hausworks",
+  "checkers",
+];
 const FEATURED = FEATURED_SLUGS.map((slug) =>
   PROJECTS.find((p) => p.slug === slug)
 );
@@ -23,8 +30,9 @@ export default function FeaturedProjects() {
             Projects we&apos;re proud of
           </h2>
           <p className="mt-4 text-brand-slate">
-            A selection of real engagements across real estate, retail,
-            travel, and nonprofit sectors.
+            A selection of real engagements across energy, marketing,
+            finance, hospitality, real estate, and food &amp; beverage
+            sectors.
           </p>
         </Reveal>
 
